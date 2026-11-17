@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <title>Fitness Tracker</title>
+</head>
+<body>
+
+<header>
+    <h1>Fitness Tracker</h1>
+</header>
+<nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Tréninky</a>
+    <a href="#">Aktivity</a>
+    <a href="#">Historie</a>
+    <a href="#">Statistiky</a>
+</nav>
+
+<main>
+    <h2>Vítej zpět!</h2>
+
+    <div class="stats">
+        <div class="card">
+            <h3>Tréninky</h3>
+            <p>12</p>
+        </div>
+
+        <div class="card">
+            <h3>Sport</h3>
+            <p>8,5 h</p>
+        </div>
+
+        <div class="card">
+            <h3>Rekordy</h3>
+            <p>3</p>
+        </div>
+    </div>
+
+    <div class="last-workout">
+        <h2>Poslední trénink</h2>
+        <p>Bench press – 60 kg × 8</p>
+        <button id="toggle-btn">Zobrazit trénink</button>
+        <div id="workout-detail">
+            <p><strong>Série:</strong> 3</p>
+            <p><strong>Opakování:</strong> 8</p>
+            <p><strong>Poznámka:</strong> Šlo to lehce, příště přidám 2,5 kg.</p>
+        </div>
+    </div>
+
+    <div class="add-workout">
+        <h2>Přidat nový tréninkový plán</h2>
+        <form id="workout-form">
+            <div class="form-group">
+                <label for="exercise-name">Název cvičení:</label>
+                <input type="text" id="exercise-name" required placeholder="např. Dřepy">
+            </div>
+            <div class="form-group">
+                <label for="exercise-details">Detaily (váha × opakování):</label>
+                <input type="text" id="exercise-details" required placeholder="např. 80 kg × 5">
+            </div>
+            <button type="submit" class="submit-btn">Přidat trénink</button>
+        </form>
+
+        <ul id="workout-list"></ul>
+    </div>
+</main>
+</body>
+</html>
