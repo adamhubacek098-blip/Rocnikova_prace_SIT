@@ -12,6 +12,20 @@ document.addEventListener("DOMContentLoaded", () => {
         return date;
     }
 
+    function getRecords() {
+        const records = {};
+
+        workouts.forEach(workout => {
+            workout.exercises.forEach((exercise) => {
+                if (records[exercise.name] === undefined || exercise.weight > records[exercise.name]) {
+                    records[exercise.name] = exercise.weight;
+                }
+
+            })
+        });
+        return records;
+    }
+
     function renderLastWorkout() {
         const summary = document.getElementById("last-summary");
         const list = document.getElementById("last-exercises");
@@ -25,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         summary.textContent = `${formatDate(last)} – Počet cviků: ${last.exercises.length}`;
+        document.getElementById("workout-records").textContent = Object.keys(getRecords()).length;
 
         last.exercises.forEach((exercise) => {
             const item = document.createElement("li");
