@@ -26,7 +26,7 @@
     <div class="stats">
         <div class="card">
             <h3>Tréninky</h3>
-            <p>12</p>
+            <p id="workout-count">0</p>
         </div>
 
         <div class="card">
@@ -42,12 +42,10 @@
 
     <div class="last-workout">
         <h2>Poslední trénink</h2>
-        <p>Bench press – 60 kg × 8</p>
+        <p id="last-summary">Zatím žádný trénink</p>
         <button id="toggle-btn">Zobrazit trénink</button>
         <div id="workout-detail">
-            <p><strong>Série:</strong> 3</p>
-            <p><strong>Opakování:</strong> 8</p>
-            <p><strong>Poznámka:</strong> Šlo to lehce, příště přidám 2,5 kg.</p>
+            <ul id="last-exercises"></ul>
         </div>
     </div>
 
@@ -66,8 +64,11 @@
                 <label for="exercise-weight">váha</label>
                 <input type="number" id="exercise-weight" required placeholder="například 80kg">
             </div>
-            <button type="submit" class="submit-btn">Přidat trénink</button>
+            <button type="submit" class="submit-btn">Přidat cvik</button>
         </form>
+
+        <ul id="current-list"></ul>
+        <button type="button" id="save-workout-btn" class="submit-btn">Uložit trénink</button>
 
         <ul id="workout-list"></ul>
     </div>

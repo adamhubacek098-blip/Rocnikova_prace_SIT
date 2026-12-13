@@ -2,6 +2,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleBtn = document.getElementById("toggle-btn");
     const workoutDetail = document.getElementById("workout-detail");
     let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+    let currentExercises = [];
+
+    function formatDate(workout) {
+        // starší záznamy datum nemají
+        const date = workout.date
+            ? new Date(workout.date).toLocaleDateString("cs-CZ")
+            : "bez data";
+        return date;
+    }
+
+    function renderLastWorkout() {
+        const summary = document.getElementById("last-summary");
+        const list = document.getElementById("last-exercises");
+        list.innerHTML = ""; // smaže starý výpis
+
+        const last = workouts.at(-1);
+
+        if (!last) {
+            summary.textContent = "Zatím žádný trénink";
+            return;
+        }
+
+        summary.textContent = `${formatDate(last)} – Počet cviků: ${last.exercises.length}`;
+
+        last.exercises.forEach((exercise) => {
+            const item = document.createElement("li");
+            item.textContent = `${exercise.name} – ${exercise.sets} × ${exercise.reps}, ${exercise.weight} kg`;
+            list.appendChild(item);
+        });
+    }
 
     function renderWorkouts() {
         const list = document.getElementById("workout-list");
@@ -9,13 +39,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         workouts.forEach((workout) => {
             const item = document.createElement("li");
+            const date = formatDate(workout);
 
-            // starší záznamy datum nemají
-            const date = workout.date
-                ? new Date(workout.date).toLocaleDateString("cs-CZ")
-                : "bez data";
+            item.textContent = `${date}: `;
 
-            item.textContent = `${date}: ${workout.name} – ${workout.sets} × ${workout.reps}, ${workout.weight} kg `;
+            const exerciseList = document.createElement("ul");
+
+            workout.exercises.forEach((exercise) => {
+                const item2 = document.createElement("li");
+                item2.textContent = `${exercise.name} – ${exercise.sets} × ${exercise.reps}, ${exercise.weight} kg`;
+                exerciseList.appendChild(item2);
+            });
+
+            item.appendChild(exerciseList);
 
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "odebrat";
@@ -29,10 +65,26 @@ document.addEventListener("DOMContentLoaded", () => {
             item.appendChild(deleteBtn);
             list.appendChild(item);
         });
+
+        renderLastWorkout();
+        document.getElementById("workout-count").textContent = workouts.length;
     }
 
     function saveWorkouts() {
         localStorage.setItem("workouts", JSON.stringify(workouts));
+    }
+
+    const saveWorkoutBtn = document.getElementById("save-workout-btn");
+
+    function renderCurrentWorkout() {
+        const list = document.getElementById("current-list");
+        list.innerHTML = "";
+
+        currentExercises.forEach((exercise) => {
+            const item = document.createElement("li");
+            item.textContent = `${exercise.name} – ${exercise.sets} × ${exercise.reps}, ${exercise.weight} kg`;
+            list.appendChild(item);
+        });
     }
 
     renderWorkouts();
@@ -65,18 +117,27 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        currentExercises.push({ name, sets: setsNumber, reps: repsNumber, weight: weightNumber });
+        renderCurrentWorkout();
+        form.reset();
+    });
+
+    saveWorkoutBtn.addEventListener("click", () => {
+        if (currentExercises.length === 0) {
+            alert("Nejprve musíš přidat cviky");
+            return;
+        }
+
         const workout = {
             id: Date.now(),
             date: new Date().toISOString(),
-            name: name,
-            reps: repsNumber,
-            sets: setsNumber,
-            weight: weightNumber,
+            exercises: currentExercises,
         };
 
         workouts.push(workout);
         saveWorkouts();
+        currentExercises = [];
+        renderCurrentWorkout();
         renderWorkouts();
-        form.reset();
     });
 });
