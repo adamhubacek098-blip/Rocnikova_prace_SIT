@@ -64,7 +64,8 @@ main {
 .last-workout button {
     margin-top: 15px;
     padding: 10px 16px;
-    background: #eef2f7;
+    background: black;
+    color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
