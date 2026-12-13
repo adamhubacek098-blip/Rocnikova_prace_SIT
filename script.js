@@ -9,7 +9,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         workouts.forEach((workout) => {
             const item = document.createElement("li");
-            item.textContent = item.textContent = workout.name + " – " + workout.reps + " opakování  - "  + workout.sets + " sérií  - " + workout.weight + " kg";
+
+            // starší záznamy datum nemají
+            const date = workout.date
+                ? new Date(workout.date).toLocaleDateString("cs-CZ")
+                : "bez data";
+
+            item.textContent = `${date}: ${workout.name} – ${workout.sets} × ${workout.reps}, ${workout.weight} kg `;
 
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "odebrat";
@@ -49,19 +55,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const setsNumber = Number(sets);
         const weightNumber = Number(weight);
 
-        if (name === "" || reps === ""  || sets === "" || weight === "")  {
+        if (name === "" || reps === "" || sets === "" || weight === "") {
             alert("Vyplň všechna pole");
             return;
         }
 
-        if (repsNumber < 1  || setsNumber < 1 || weightNumber <= 0 || !Number.isInteger(repsNumber) || !Number.isInteger(setsNumber))  {
-
-            alert("Série a opakování musí být alespoň 1, váha nesmí být záporná");
+        if (repsNumber < 1 || setsNumber < 1 || weightNumber < 0 || !Number.isInteger(repsNumber) || !Number.isInteger(setsNumber)) {
+            alert("Série a opakování musí být celá čísla alespoň 1, váha nesmí být záporná");
             return;
         }
 
         const workout = {
             id: Date.now(),
+            date: new Date().toISOString(),
             name: name,
             reps: repsNumber,
             sets: setsNumber,
