@@ -1,0 +1,14 @@
+{
+  "name": "Fitness Tracker",
+  "short_name": "Fitness",
+  "lang": "cs",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "icons/cinka-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/cinka-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

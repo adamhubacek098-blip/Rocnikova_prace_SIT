@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" href="icons/cinka-192x192.png">
+    <link rel="apple-touch-icon" href="icons/cinka-192x192.png">
     <script src="script.js" defer></script>
     <title>Fitness Tracker</title>
 </head>
@@ -30,13 +34,18 @@
         </div>
 
         <div class="card">
-            <h3>Sport</h3>
-            <p>8,5 h</p>
+            <h3>celkový objem</h3>
+            <p id="workout-volume"></p>
         </div>
 
         <div class="card">
             <h3>Rekordy</h3>
             <p id="workout-records">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Moje rekordy</h3>
+            <ul id="workout-records-list"></ul>
         </div>
     </div>
 
