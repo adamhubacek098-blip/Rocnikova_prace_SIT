@@ -1,4 +1,4 @@
-const CACHE_NAME = "fitness-app-v2";
+const CACHE_NAME = "fitness-app-v5";
 const FILES = [
     "./index.html",
     "./styles.css",
@@ -18,5 +18,17 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
         caches.match(event.request, { ignoreSearch: true })
             .then((cached) => cached || fetch(event.request))
+    );
+});
+
+self.addEventListener("activate", (event) => {
+    event.waitUntil(
+        caches.keys().then((names) => {          // názvy všech cache
+            return Promise.all(
+                names
+                    .filter((name) => name !== CACHE_NAME)   // jen ty staré
+                    .map((name) => caches.delete(name))      // smaže je
+            );
+        })
     );
 });
