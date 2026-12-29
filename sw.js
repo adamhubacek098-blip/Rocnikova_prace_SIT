@@ -1,4 +1,4 @@
-const CACHE_NAME = "fitness-app-v3" +
+const CACHE_NAME = "fitness-app-v4" +
     "";
 const FILES = [
     "./index.html",

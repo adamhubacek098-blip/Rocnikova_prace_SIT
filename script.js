@@ -252,7 +252,7 @@ document.getElementById("add-activity").addEventListener("click", () => {
 
     activities.push({type, date, distance, duration});
     saveActivities();
-    renderActivities();;
+    renderActivities();
 })
 
 const activityNames = {run:"Běh",walk:"Chůze",bycickle:"Jízda na kole",swim:"Plavání",sport:"Jiný sport"};
