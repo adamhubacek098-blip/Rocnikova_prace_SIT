@@ -1,53 +1,42 @@
-/* ===== barvy na jednom místě ===== */
-:root {
-    --tmava: #111;
-    --text: #222;
-    --seda: #666;
-    --pozadi: #f4f4f4;
-    --karta: #fff;
-    --linka: #e2e2e2;
-    --cervena: #b3261e;
-}
-
+/* zaklad */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* padding se pocita do sirky */
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     line-height: 1.4;
-    background: var(--pozadi);
-    color: var(--text);
+    background: #f4f4f4;
+    color: #222;
 }
 
-/* ===== hlavička a menu ===== */
+/* hlavicka */
 header {
-    background: var(--tmava);
+    background: #111;
     color: white;
-    /* env() = místo pro výřez na iPhonu */
-    padding: calc(16px + env(safe-area-inset-top)) 20px 16px;
+    padding: 16px 20px;
 }
 
-header h1 {
+h1 {
     margin: 0;
     font-size: 24px;
 }
 
+/* menu */
 nav {
-    background: var(--karta);
-    border-bottom: 1px solid var(--linka);
-    padding: 0 20px;
     display: flex;
-    gap: 20px;
-    overflow-x: auto; /* když se menu nevejde, dá se posouvat prstem */
+    flex-wrap: wrap;
+    column-gap: 20px;
+    padding: 0 20px;
+    background: white;
+    border-bottom: 1px solid #e2e2e2;
 }
 
 nav a {
-    color: var(--text);
-    text-decoration: none;
     padding: 14px 0;
-    white-space: nowrap;
+    color: #222;
+    text-decoration: none;
 }
 
 main {
@@ -56,42 +45,34 @@ main {
     padding: 0 20px;
 }
 
-/* ===== bílé boxy ===== */
-.card,
-.last-workout,
-.add-workout {
-    background: var(--karta);
-    border: 1px solid var(--linka);
+/* bile boxy */
+.card, .last-workout, .add-workout {
+    background: white;
+    border: 1px solid #e2e2e2;
     border-radius: 10px;
     padding: 20px;
 }
 
-.last-workout,
-.add-workout {
+.last-workout, .add-workout {
     margin-top: 20px;
 }
 
-.last-workout h2,
-.add-workout h2 {
+.last-workout h2, .add-workout h2 {
     margin-top: 0;
     font-size: 20px;
 }
 
-/* ===== statistiky ===== */
+/* karty se statistikami */
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr 1fr; /* tri stejne sloupce */
     gap: 12px;
 }
 
 .card h3 {
     margin: 0 0 8px;
     font-size: 14px;
-    color: var(--seda);
-}
-
-.card h3::first-letter {
-    text-transform: uppercase;
+    color: #666;
 }
 
 .card p {
@@ -100,41 +81,42 @@ main {
     font-weight: bold;
 }
 
-/* "Moje rekordy" (4. karta) přes celou šířku */
-.card:nth-child(4) {
-    grid-column: 1 / -1;
+.siroka {
+    grid-column: 1 / -1; /* pres celou sirku */
 }
 
-/* ===== seznamy ===== */
+/* seznamy */
 ul {
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
 }
 
-#workout-records-list li,
-#last-exercises li,
-#current-list li {
+li {
+    overflow-wrap: anywhere; /* dlouhe slovo se zalomi */
+}
+
+#workout-records-list li, #last-exercises li, #current-list li {
     padding: 8px 0;
-    border-bottom: 1px solid var(--linka);
-}
-
-/* cvik vlevo, tlačítko vpravo */
-#current-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+    border-bottom: 1px solid #e2e2e2;
 }
 
 #current-list {
     margin: 16px 0;
 }
 
+#current-list li {
+    display: flex;
+    justify-content: space-between; /* text vlevo, tlacitko vpravo */
+    align-items: center;
+    gap: 12px;
+}
+
+/* > znamena jen primo vnorene li, ne li s cviky uvnitr */
 #workout-list > li {
     margin-top: 16px;
     padding: 16px;
-    border: 1px solid var(--linka);
+    border: 1px solid #e2e2e2;
     border-radius: 8px;
     font-weight: bold;
 }
@@ -142,11 +124,6 @@ ul {
 #workout-list ul {
     margin: 8px 0 12px;
     font-weight: normal;
-}
-
-/* dlouhé názvy cviků se zalomí */
-li {
-    overflow-wrap: anywhere;
 }
 
 #workout-detail {
@@ -158,32 +135,28 @@ li {
     display: block;
 }
 
-/* ===== formulář ===== */
+/* formular */
 .form-group {
     margin-bottom: 15px;
 }
 
-.form-group label {
+label {
     display: block;
     margin: 10px 0 5px;
     font-weight: bold;
 }
 
-.form-group label::first-letter {
-    text-transform: uppercase;
-}
-
-.form-group input {
+input {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    font-size: 16px; /* pod 16px iPhone při kliknutí přiblíží stránku */
+    font-size: 16px; /* pri mensim pismu iPhone priblizuje stranku */
 }
 
-/* ===== tlačítka ===== */
+/* tlacitka */
 button {
-    min-height: 44px; /* aby se dobře trefovalo prstem */
+    min-height: 44px;
     padding: 10px 16px;
     border: none;
     border-radius: 6px;
@@ -191,55 +164,48 @@ button {
     cursor: pointer;
 }
 
-.submit-btn,
-#toggle-btn {
-    background: var(--tmava);
+.submit-btn, #toggle-btn {
+    background: #111;
     color: white;
 }
 
-.submit-btn:hover,
-#toggle-btn:hover {
+.submit-btn:hover, #toggle-btn:hover {
     background: #333;
 }
 
-/* tlačítka "odebrat" */
-#current-list button,
-#workout-list button {
-    background: transparent;
-    color: var(--cervena);
-    border: 1px solid var(--cervena);
-    font-weight: normal;
+/* tlacitka odebrat */
+#current-list button, #workout-list button {
+    background: white;
+    color: #b3261e;
+    border: 1px solid #b3261e;
 }
 
-/* ===== mobil ===== */
+/* mobil */
 @media (max-width: 600px) {
     main {
         margin: 16px auto;
         padding: 0 12px;
     }
 
-    .card,
-    .last-workout,
-    .add-workout {
+    .card, .last-workout, .add-workout {
         padding: 14px;
     }
 
     .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
     }
 
-    /* objem bývá dlouhé číslo, dostane celý řádek */
-    .card:nth-child(2) {
+    .objem {
         grid-column: 1 / -1;
-        order: 1;
     }
 
-    .card:nth-child(4) {
-        order: 2;
-    }
-
-    .submit-btn,
-    #toggle-btn {
+    .submit-btn, #toggle-btn {
         width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    nav a {
+        font-size: 14px;
     }
 }

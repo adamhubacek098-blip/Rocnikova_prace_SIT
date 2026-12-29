@@ -81,6 +81,31 @@
 
         <ul id="workout-list"></ul>
     </div>
+
+    <div class="add-workout" id="aktivity">
+        <h2>Přidat aktivitu</h2>
+
+        <label for="activity-type">Typ</label>
+        <select id="activity-type">
+            <option value="run">Běh</option>
+            <option value="walk">Chůze</option>
+            <option value="bicycle">Jízda na kole</option>
+            <option value="swim">Plavání</option>
+            <option value="sport">Jiný sport</option>
+        </select>
+
+        <label for="activity-date">Datum</label>
+        <input type="date" id="activity-date">
+
+        <label for="activity-distance">Vzdálenost (km)</label>
+        <input type="number" id="activity-distance" min="0" step="0.1">
+
+        <label for="activity-duration">Čas (min)</label>
+        <input type="number" id="activity-duration" min="1">
+
+        <button type="button" id="add-activity" class="submit-btn">Uložit aktivitu</button>
+        <ul id="activity-list"></ul>
+    </div>
 </main>
 </body>
 </html>

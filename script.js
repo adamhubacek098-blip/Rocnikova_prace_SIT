@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => { // spustí se až je načt
             return;
         }
 
-        currentExercises.push({ name, sets: setsNumber, reps: repsNumber, weight: weightNumber });
+        currentExercises.push({name, sets: setsNumber, reps: repsNumber, weight: weightNumber});
         renderCurrentWorkout();
         form.reset(); // vyčistí formulář
     });
@@ -234,6 +234,42 @@ document.addEventListener("DOMContentLoaded", () => { // spustí se až je načt
     renderWorkouts();
 });
 
+let activities = JSON.parse(localStorage.getItem("activities") || "[]");
+
+function saveActivities() {
+    localStorage.setItem("activities", JSON.stringify(activities));
+}
+document.getElementById("add-activity").addEventListener("click", () => {
+    const type = document.getElementById("activity-type").value;
+    const date = document.getElementById("activity-date").value;
+    const distance = Number(document.getElementById("activity-distance").value);
+    const duration = Number(document.getElementById("activity-duration").value);
+
+    if (type === "" || date === "" || distance <= 0 || duration <= 0) {
+        alert("Vyplň všechna pole.")
+        return;
+    }
+
+    activities.push({type, date, distance, duration});
+    saveActivities();
+    renderActivities();;
+})
+
+const activityNames = {run:"Běh",walk:"Chůze",bycickle:"Jízda na kole",swim:"Plavání",sport:"Jiný sport"};
+
+function renderActivities() {
+    const list = document.getElementById("activity-list");
+    list.innerHTML = "";
+
+    activities.forEach((activity) => {
+        const item = document.createElement("li");
+        item.textContent = `${activityNames[activity.type]} - ${activity.date} - ${activity.distance} km - ${activity.duration} min`;
+        list.appendChild(item);
+    })
+}
+renderActivities();
+
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js");
 }
+
